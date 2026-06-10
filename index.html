@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Onboarding Marca Personal · Psicólogo/Psicopedagogo</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --purple: #7F77DD;
+    --purple-dark: #534AB7;
+    --purple-deeper: #3C3489;
+    --purple-light: #EEEDFE;
+    --purple-mid: #AFA9EC;
+    --text-primary: #1a1a1a;
+    --text-secondary: #6b6b6b;
+    --text-hint: #9a9a9a;
+    --bg: #f7f7f5;
+    --surface: #ffffff;
+    --border: rgba(0,0,0,0.10);
+    --border-strong: rgba(0,0,0,0.18);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .site-header {
+    background: var(--surface);
+    border-bottom: 0.5px solid var(--border);
+    padding: 0 2rem;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; }
+  .logo-dot { width: 28px; height: 28px; background: var(--purple); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+  .logo-dot svg { width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+  .logo-text { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+  .logo-sub { font-size: 12px; color: var(--text-secondary); }
+  .progress-header { display: flex; align-items: center; gap: 12px; }
+  .progress-track { width: 120px; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--purple); border-radius: 2px; transition: width 0.5s ease; width: 0%; }
+  .progress-pct { font-size: 12px; color: var(--text-secondary); min-width: 32px; }
+
+  /* LAYOUT */
+  .main-wrap { max-width: 680px; margin: 0 auto; padding: 2.5rem 1.5rem 5rem; }
+
+  /* INTRO SCREEN */
+  .intro-screen { text-align: center; padding: 3rem 1rem; }
+  .intro-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--purple-light); color: var(--purple-dark); font-size: 12px; font-weight: 600; padding: 5px 14px; border-radius: 20px; margin-bottom: 1.5rem; letter-spacing: 0.04em; }
+  .intro-screen h1 { font-size: 28px; font-weight: 700; color: var(--text-primary); margin-bottom: 1rem; line-height: 1.3; }
+  .intro-screen p { font-size: 16px; color: var(--text-secondary); line-height: 1.7; max-width: 480px; margin: 0 auto 2rem; }
+  .sections-preview { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 2.5rem; text-align: left; }
+  .section-pill { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; display: flex; align-items: center; gap: 10px; }
+  .section-pill-icon { width: 32px; height: 32px; background: var(--purple-light); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 16px; }
+  .section-pill-text { font-size: 13px; font-weight: 500; color: var(--text-primary); }
+  .section-pill-sub { font-size: 11px; color: var(--text-secondary); }
+  .btn-start { background: var(--purple); color: #fff; border: none; padding: 14px 36px; font-size: 16px; font-weight: 600; border-radius: var(--radius); cursor: pointer; transition: background 0.2s, transform 0.1s; }
+  .btn-start:hover { background: var(--purple-dark); }
+  .btn-start:active { transform: scale(0.98); }
+  .intro-note { margin-top: 1rem; font-size: 12px; color: var(--text-hint); }
+
+  /* QUESTION SCREEN */
+  .question-screen { display: none; }
+  .section-header { margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 0.5px solid var(--border); }
+  .section-tag { display: inline-flex; align-items: center; gap: 6px; background: var(--purple-light); color: var(--purple-dark); font-size: 11px; font-weight: 600; padding: 4px 12px; border-radius: 20px; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .section-title { font-size: 20px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
+  .section-desc { font-size: 14px; color: var(--text-secondary); }
+
+  .question-card { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1rem; }
+  .q-meta { font-size: 11px; color: var(--text-hint); font-weight: 500; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .q-text { font-size: 17px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px; line-height: 1.45; }
+  .q-hint { font-size: 13px; color: var(--text-secondary); margin-bottom: 14px; line-height: 1.55; background: #f9f9f7; border-left: 2px solid var(--purple-mid); padding: 8px 12px; border-radius: 0 6px 6px 0; }
+  .q-hint::before { content: "💡 "; }
+
+  textarea.ans {
+    width: 100%;
+    min-height: 90px;
+    resize: vertical;
+    padding: 12px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-primary);
+    background: #fafaf9;
+    border: 0.5px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  textarea.ans:focus { outline: none; border-color: var(--purple); box-shadow: 0 0 0 3px rgba(127,119,221,0.12); }
+
+  .options-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+  .opt { padding: 8px 16px; font-size: 13px; font-weight: 500; background: #fafaf9; border: 0.5px solid var(--border-strong); border-radius: 20px; color: var(--text-secondary); cursor: pointer; transition: all 0.15s; user-select: none; }
+  .opt:hover { border-color: var(--purple); color: var(--purple-dark); }
+  .opt.on { background: var(--purple-light); border-color: var(--purple); color: var(--purple-dark); font-weight: 600; }
+
+  .nav-row { display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; }
+  .btn-back { background: transparent; border: 0.5px solid var(--border-strong); border-radius: var(--radius-sm); padding: 10px 18px; font-size: 14px; color: var(--text-secondary); cursor: pointer; transition: all 0.15s; }
+  .btn-back:hover { background: var(--bg); }
+  .btn-next { background: var(--purple); color: #fff; border: none; border-radius: var(--radius-sm); padding: 10px 22px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.15s; }
+  .btn-next:hover { background: var(--purple-dark); }
+  .btn-next:active { transform: scale(0.98); }
+
+  /* GENERATING */
+  .generating-screen { display: none; text-align: center; padding: 4rem 1rem; }
+  .spinner { width: 40px; height: 40px; border: 3px solid #e0dff5; border-top-color: var(--purple); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 1.5rem; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .gen-title { font-size: 18px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px; }
+  .gen-sub { font-size: 14px; color: var(--text-secondary); }
+
+  /* RESULT */
+  .result-screen { display: none; }
+  .result-header { background: var(--purple-light); border: 0.5px solid var(--purple-mid); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1.5rem; }
+  .result-header h2 { font-size: 20px; font-weight: 700; color: var(--purple-deeper); margin-bottom: 4px; }
+  .result-header p { font-size: 14px; color: var(--purple-dark); }
+  .result-card { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1.5rem; margin-bottom: 12px; }
+  .rc-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--purple); margin-bottom: 10px; }
+  .rc-body { font-size: 14px; color: var(--text-primary); line-height: 1.75; white-space: pre-wrap; }
+  .result-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 1rem; }
+  .btn-copy { background: var(--surface); border: 0.5px solid var(--border-strong); border-radius: var(--radius-sm); padding: 10px 18px; font-size: 14px; color: var(--text-secondary); cursor: pointer; transition: all 0.15s; display: flex; align-items: center; gap: 6px; }
+  .btn-copy:hover { background: var(--bg); }
+  .btn-restart { background: var(--bg); border: 0.5px solid var(--border-strong); border-radius: var(--radius-sm); padding: 10px 18px; font-size: 14px; color: var(--text-secondary); cursor: pointer; }
+  .btn-restart:hover { background: #eeeee9; }
+
+  .whatsapp-note { background: #f0faf4; border: 0.5px solid #a3d9b1; border-radius: var(--radius-sm); padding: 12px 16px; margin-top: 1rem; font-size: 13px; color: #2d7a4a; line-height: 1.5; }
+
+  @media (max-width: 540px) {
+    .sections-preview { grid-template-columns: 1fr; }
+    .main-wrap { padding: 1.5rem 1rem 4rem; }
+    .q-text { font-size: 15px; }
+    .progress-track { width: 80px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo">
+    <div class="logo-dot">
+      <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5"/><line x1="8" y1="3" x2="8" y2="1"/><line x1="8" y1="13" x2="8" y2="15"/><line x1="3" y1="8" x2="1" y2="8"/><line x1="13" y1="8" x2="15" y2="8"/></svg>
+    </div>
+    <div>
+      <div class="logo-text">Feliproductor</div>
+      <div class="logo-sub">Onboarding de marca personal</div>
+    </div>
+  </div>
+  <div class="progress-header">
+    <div class="progress-track"><div class="progress-fill" id="prog-fill"></div></div>
+    <span class="progress-pct" id="prog-pct">0%</span>
+  </div>
+</header>
+
+<div class="main-wrap">
+
+  <!-- INTRO -->
+  <div class="intro-screen" id="screen-intro">
+    <div class="intro-badge">✦ Marca personal</div>
+    <h1>Vamos a construir<br>tu marca personal</h1>
+    <p>Antes de crear cualquier contenido, necesito conocerte. Responde estas preguntas con honestidad — entre más detallado seas, mejor será el resultado.</p>
+
+    <div class="sections-preview">
+      <div class="section-pill"><div class="section-pill-icon">👤</div><div><div class="section-pill-text">Identidad profesional</div><div class="section-pill-sub">Quién eres y cómo te posicionas</div></div></div>
+      <div class="section-pill"><div class="section-pill-icon">🔬</div><div><div class="section-pill-text">Especialidades</div><div class="section-pill-sub">Qué tratas y cómo</div></div></div>
+      <div class="section-pill"><div class="section-pill-icon">👥</div><div><div class="section-pill-text">Público objetivo</div><div class="section-pill-sub">A quién ayudas</div></div></div>
+      <div class="section-pill"><div class="section-pill-icon">🏆</div><div><div class="section-pill-text">Historia y autoridad</div><div class="section-pill-sub">Por qué tú y no otro</div></div></div>
+      <div class="section-pill"><div class="section-pill-icon">🎬</div><div><div class="section-pill-text">Contenido y voz</div><div class="section-pill-sub">Cómo comunicarás tu valor</div></div></div>
+      <div class="section-pill"><div class="section-pill-icon">💰</div><div><div class="section-pill-text">Modelo de negocio</div><div class="section-pill-sub">Cómo monetizas</div></div></div>
+    </div>
+
+    <button class="btn-start" onclick="startOnboarding()">Comenzar → 24 preguntas</button>
+    <div class="intro-note">⏱ Tiempo estimado: 15–20 minutos · Al finalizar recibes tu documento de marca</div>
+  </div>
+
+  <!-- QUESTIONS -->
+  <div class="question-screen" id="screen-questions">
+    <div id="section-header-wrap"></div>
+    <div id="question-wrap"></div>
+    <div class="nav-row">
+      <button class="btn-back" id="btn-back" onclick="goBack()">← Anterior</button>
+      <button class="btn-next" id="btn-next" onclick="goNext()">Siguiente →</button>
+    </div>
+  </div>
+
+  <!-- GENERATING -->
+  <div class="generating-screen" id="screen-generating">
+    <div class="spinner"></div>
+    <div class="gen-title">Analizando tus respuestas…</div>
+    <div class="gen-sub">La IA está construyendo tu base de marca personal.<br>Esto toma unos segundos.</div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="result-screen" id="screen-result">
+    <div class="result-header">
+      <h2>✓ Tu base de marca personal está lista</h2>
+      <p>Documento completo generado con inteligencia artificial a partir de tus respuestas. Cópialo y envíaselo a tu productor.</p>
+    </div>
+    <div id="result-cards"></div>
+    <div class="result-actions">
+      <button class="btn-copy" onclick="copyAll()" id="copy-btn">📋 Copiar todo el documento</button>
+      <button class="btn-restart" onclick="restartAll()">↺ Volver a empezar</button>
+    </div>
+    <div class="whatsapp-note">
+      📲 <strong>Siguiente paso:</strong> Copia el documento completo y envíaselo a Feli por WhatsApp o email. Con esta base construiremos tu estrategia de contenido y los primeros guiones.
+    </div>
+  </div>
+
+</div>
+
+<script>
+const SECTIONS = [
+  { id:"identidad", label:"Identidad profesional", icon:"👤", desc:"Quién eres y cómo quieres que el mundo te conozca" },
+  { id:"especialidad", label:"Especialidades y enfoques", icon:"🔬", desc:"Qué tratas, cómo lo haces y qué te diferencia" },
+  { id:"pacientes", label:"Tu público objetivo", icon:"👥", desc:"A quién ayudas y qué vive antes de llegar a ti" },
+  { id:"historia", label:"Historia y autoridad", icon:"🏆", desc:"Por qué confiar en ti y no en otro" },
+  { id:"contenido", label:"Contenido y voz", icon:"🎬", desc:"Cómo te comunicarás en redes y qué te frena" },
+  { id:"negocio", label:"Modelo de negocio", icon:"💰", desc:"Cómo monetizas y qué quieres lograr" },
+];
+
+const QS = [
+  { s:"identidad", q:"¿Cuál es tu nombre completo y con qué título quieres que te conozcan en redes?", hint:"El título que irá en tu bio de Instagram. Ej: Psicólogo Clínico, Psicopedagoga, Especialista en TDAH...", t:"text", k:"nombre_titulo" },
+  { s:"identidad", q:"Describe tu trabajo en una sola oración, como si se lo dijeras a alguien en un elevador.", hint:"Sin tecnicismos. Ej: 'Ayudo a padres a entender por qué su hijo no aprende y qué hacer al respecto.'", t:"text", k:"elevator_pitch" },
+  { s:"identidad", q:"¿Cuántos años llevas ejerciendo y en qué contextos has trabajado?", hint:"Consultorio privado, hospital, escuela, online, empresas... Esto construye autoridad y confianza.", t:"text", k:"experiencia" },
+  { s:"identidad", q:"¿Con qué tipo de personas has trabajado más a lo largo de tu carrera?", hint:"Selecciona todos los que apliquen.", t:"multi", opts:["Niños (0-12 años)","Adolescentes (13-17)","Adultos","Adultos mayores","Parejas","Familias","Casos escolares / educativos"], k:"poblacion" },
+
+  { s:"especialidad", q:"¿Cuáles son tus principales especialidades o enfoques terapéuticos?", hint:"Marca todos los que forman parte de tu trabajo habitual.", t:"multi", opts:["Psicología clínica","Psicopedagogía","Terapia cognitivo-conductual (TCC)","Terapia de juego","TDAH","Trastornos de aprendizaje","Ansiedad y estrés","Depresión","Trauma y duelo","Orientación vocacional","Neuropsicología","Terapia familiar sistémica","Mindfulness","Problemas de conducta"], k:"especialidades" },
+  { s:"especialidad", q:"Si tuvieras que elegir UN solo problema que resuelves mejor que nadie, ¿cuál sería?", hint:"Este será el núcleo de tu posicionamiento. Sé específico — no 'problemas emocionales', sino el problema concreto.", t:"text", k:"superpoder" },
+  { s:"especialidad", q:"¿Qué métodos, herramientas o protocolos usas que son diferentes o poco comunes entre tus colegas?", hint:"Puede ser una técnica, una combinación de enfoques, o simplemente tu forma personal de trabajar. Algo que te diferencia.", t:"text", k:"diferenciadores" },
+  { s:"especialidad", q:"¿En qué formato trabajas actualmente?", hint:"Selecciona todos los que apliquen.", t:"multi", opts:["Solo presencial","Solo online","Presencial y online","Grupos / talleres","Empresas o escuelas"], k:"formato" },
+
+  { s:"pacientes", q:"Describe a tu paciente ideal. ¿Quién es esa persona que cuando llega piensas 'este caso me encanta'?", hint:"Edad aproximada, situación de vida, qué problema trae, qué lo motivó a buscar ayuda.", t:"text", k:"paciente_ideal" },
+  { s:"pacientes", q:"¿Cuáles son las 3 frases que más escuchas de tus pacientes o sus familias al llegar a consulta?", hint:"Palabras exactas, sin pulir. Ej: 'Mi hijo no para quieto', 'Siento que nadie me entiende', 'Ya no aguanto más...' Estas frases se convierten en hooks virales.", t:"text", k:"frases_pacientes" },
+  { s:"pacientes", q:"¿Qué miedos o dudas tiene una persona antes de contactarte por primera vez?", hint:"Estigma, costo, '¿de verdad lo necesito?', no saber si confiar, miedo a lo que van a descubrir... Todo es válido.", t:"text", k:"miedos_pacientes" },
+  { s:"pacientes", q:"¿Qué resultado concreto logran tus pacientes después de trabajar contigo? Da un ejemplo real.", hint:"No 'se sienten mejor'. Ej: 'El niño pasó de repetir año a integrarse con sus compañeros en 3 meses.' Sin nombres.", t:"text", k:"resultados" },
+
+  { s:"historia", q:"¿Por qué elegiste la psicología o psicopedagogía? ¿Hay una historia personal o detonante detrás?", hint:"Las historias de origen son el contenido más viral y humanizante. No tienes que revelar todo — solo lo que te sientas cómodo compartiendo.", t:"text", k:"origen" },
+  { s:"historia", q:"¿Hubo algún caso (sin nombres) que transformó tu forma de ver el trabajo?", hint:"Casos que te cambiaron como profesional = contenido muy poderoso. Puedes cambiar detalles para proteger la identidad.", t:"text", k:"caso" },
+  { s:"historia", q:"¿Qué formaciones, certificaciones o especializaciones destacadas tienes?", hint:"Las credenciales construyen confianza. Incluye los más relevantes aunque sean recientes.", t:"text", k:"formacion" },
+  { s:"historia", q:"¿Has tenido presencia en medios, dado charlas, publicado artículos o recibido reconocimientos?", hint:"Prueba social externa. Si no tienes nada todavía, está bien — es parte de lo que construiremos.", t:"text", k:"prueba_social" },
+
+  { s:"contenido", q:"¿Has creado contenido en redes antes? ¿En qué plataformas?", hint:"Marca todo lo que aplique, incluyendo si nunca has publicado.", t:"multi", opts:["Instagram","TikTok","YouTube","Facebook","LinkedIn","Nunca he publicado","Tengo blog o newsletter","He dado podcasts o entrevistas"], k:"historial_redes" },
+  { s:"contenido", q:"¿Cuál es tu mayor miedo o resistencia a la hora de crear contenido sobre tu trabajo?", hint:"Ética profesional, miedo al juicio de colegas, no saber qué decir, sentirte expuesto... Todo tiene solución.", t:"text", k:"miedos_contenido" },
+  { s:"contenido", q:"¿Cómo eres en consulta? ¿Cómo te describirían tus pacientes como persona?", hint:"Esto define el tono de tu marca. Ej: directo, cálido, racional, empático, con humor, muy formal...", t:"text", k:"personalidad" },
+  { s:"contenido", q:"¿Hay temas de salud mental o psicología que en tu opinión están muy mal explicados en redes sociales?", hint:"Tu perspectiva crítica se convierte en contenido de autoridad. ¿Qué te molesta ver publicado que es erróneo o superficial?", t:"text", k:"temas_mal" },
+
+  { s:"negocio", q:"¿Cómo funciona actualmente tu modelo de trabajo y cobro?", hint:"Selecciona todo lo que aplique.", t:"multi", opts:["Por sesión individual","Paquetes de sesiones","Suscripción mensual","Talleres grupales","Cursos online","Evaluaciones diagnósticas","Asesorías a escuelas o empresas","Todavía no tengo modelo definido"], k:"modelo" },
+  { s:"negocio", q:"¿Cuántas consultas nuevas por mes quieres conseguir a través de redes sociales?", hint:"Una meta concreta para diseñar el sistema de contenido correcto. Sé realista con tu capacidad actual.", t:"text", k:"meta_consultas" },
+  { s:"negocio", q:"¿Cuál es tu precio aproximado por sesión o paquete?", hint:"No es para publicarlo. Es para entender el ticket promedio y construir la estrategia correcta. Puedes dar un rango.", t:"text", k:"precio" },
+  { s:"negocio", q:"¿Cuándo quieres empezar a publicar y cuánto tiempo semanal puedes dedicarle?", hint:"Diseñamos el sistema a tu medida real, no a lo ideal.", t:"multi", opts:["Esta semana","En 2-3 semanas","El próximo mes","1-2 horas por semana","3-5 horas por semana","Más de 5 horas por semana","Prefiero que el productor maneje todo"], k:"disponibilidad" },
+];
+
+let cur = 0;
+let ans = {};
+let sel = {};
+let fullResult = "";
+
+function show(id) {
+  ["screen-intro","screen-questions","screen-generating","screen-result"].forEach(s => {
+    document.getElementById(s).style.display = s === id ? "block" : "none";
+  });
+}
+
+function updateProgress() {
+  const pct = Math.round((cur / QS.length) * 100);
+  document.getElementById("prog-fill").style.width = pct + "%";
+  document.getElementById("prog-pct").textContent = pct + "%";
+}
+
+function startOnboarding() {
+  cur = 0;
+  show("screen-questions");
+  renderQ();
+}
+
+function renderQ() {
+  updateProgress();
+  const q = QS[cur];
+  const sec = SECTIONS.find(s => s.id === q.s);
+  const isFirstInSec = cur === 0 || QS[cur-1].s !== q.s;
+  const secIdx = SECTIONS.findIndex(s => s.id === q.s) + 1;
+  const localNum = QS.filter((qq,i) => i < cur && qq.s === q.s).length + 1;
+  const totalInSec = QS.filter(qq => qq.s === q.s).length;
+
+  // Section header
+  const sh = document.getElementById("section-header-wrap");
+  if (isFirstInSec) {
+    sh.innerHTML = `
+      <div class="section-header">
+        <div class="section-tag">${sec.icon} Sección ${secIdx} de 6 — ${sec.label}</div>
+        <div class="section-title">${sec.label}</div>
+        <div class="section-desc">${sec.desc}</div>
+      </div>`;
+  } else {
+    sh.innerHTML = `<div class="section-tag" style="margin-bottom:1.25rem">${sec.icon} ${sec.label}</div>`;
+  }
+
+  // Question
+  let inputHtml = "";
+  if (q.t === "text") {
+    const v = ans[q.k] || "";
+    inputHtml = `<textarea class="ans" id="ans-input" placeholder="Escribe tu respuesta aquí...">${v}</textarea>`;
+  } else {
+    const chosen = sel[q.k] || [];
+    inputHtml = `<div class="options-wrap">${q.opts.map(o =>
+      `<div class="opt ${chosen.includes(o) ? 'on' : ''}" onclick="toggleOpt('${q.k}','${o.replace(/'/g,"\\'").replace(/\//g,"\\/")}',this)">${o}</div>`
+    ).join('')}</div>`;
+  }
+
+  document.getElementById("question-wrap").innerHTML = `
+    <div class="question-card">
+      <div class="q-meta">Pregunta ${localNum} de ${totalInSec} en esta sección</div>
+      <div class="q-text">${q.q}</div>
+      ${q.hint ? `<div class="q-hint">${q.hint}</div>` : ""}
+      ${inputHtml}
+    </div>`;
+
+  const ta = document.getElementById("ans-input");
+  if (ta) ta.addEventListener("keydown", e => { if (e.key === "Enter" && e.ctrlKey) goNext(); });
+
+  // Nav buttons
+  document.getElementById("btn-back").style.visibility = cur === 0 ? "hidden" : "visible";
+  const isLast = cur === QS.length - 1;
+  document.getElementById("btn-next").textContent = isLast ? "Generar mi documento →" : "Siguiente →";
+}
+
+function toggleOpt(k, v, el) {
+  if (!sel[k]) sel[k] = [];
+  const i = sel[k].indexOf(v);
+  if (i > -1) { sel[k].splice(i,1); el.classList.remove("on"); }
+  else { sel[k].push(v); el.classList.add("on"); }
+}
+
+function saveAns() {
+  const q = QS[cur];
+  if (q.t === "text") {
+    const ta = document.getElementById("ans-input");
+    if (ta) ans[q.k] = ta.value.trim();
+  } else {
+    ans[q.k] = (sel[q.k] || []).join(", ");
+  }
+}
+
+function goNext() {
+  saveAns();
+  if (cur < QS.length - 1) { cur++; renderQ(); window.scrollTo(0,0); }
+  else { show("screen-generating"); generateDoc(); }
+}
+
+function goBack() {
+  saveAns();
+  if (cur > 0) { cur--; renderQ(); window.scrollTo(0,0); }
+}
+
+async function generateDoc() {
+  const summary = QS.map(q => `P: ${q.q}\nR: ${ans[q.k] || "(sin respuesta)"}`).join("\n\n");
+
+  const prompt = `Eres un experto en construcción de marcas personales para profesionales de la salud mental en Latinoamérica. Con base en las respuestas de este psicólogo/psicopedagogo, genera un DOCUMENTO DE CONTEXTO DE MARCA PERSONAL completo y accionable.
+
+RESPUESTAS DEL CLIENTE:
+${summary}
+
+Genera el documento con exactamente estos encabezados (usa ### antes de cada uno):
+
+### POSICIONAMIENTO CENTRAL
+Una oración de posicionamiento de máximo 25 palabras. Quién es, a quién ayuda, qué transforma.
+
+### BIO PARA INSTAGRAM
+3 opciones de bio de máximo 150 caracteres cada una. Directas, con personalidad, sin relleno.
+
+### PROPUESTA DE VALOR ÚNICA
+Qué lo diferencia de otros psicólogos en redes sociales. 2-3 oraciones concretas.
+
+### AUDIENCIA OBJETIVO — 3 AVATARES
+Para cada avatar: nombre ficticio, edad y situación, dolor principal, frase que buscaría en Google, razón por la que lo elegiría a él/ella.
+
+### 5 PILARES DE CONTENIDO
+Para cada pilar: nombre del pilar, descripción en 1 oración, 3 ideas de videos o reels concretos que puede grabar.
+
+### 8 HOOKS PARA REELS
+8 frases de apertura listas para grabar, basadas en los miedos y frases reales de sus pacientes. Directas y sin introducción.
+
+### TONO Y VOZ DE MARCA
+3 adjetivos que definen su comunicación. Qué SÍ dice y qué NO dice. Una frase que resume su estilo.
+
+### OBJECIONES A DERRIBAR CON CONTENIDO
+Las 3 principales barreras de sus futuros pacientes y el tipo específico de video que las rompe.
+
+### SISTEMA DE MONETIZACIÓN RECOMENDADO
+Embudo sugerido: atención gratuita → lead magnet → primera consulta → paquete. Incluir precio si fue mencionado.
+
+### PRIMEROS 3 REELS A GRABAR
+Para cada reel: hook de apertura, estructura en 3 pasos, CTA final. Listos para producción.
+
+Usa información específica de las respuestas. Evita generalidades. Este documento debe ser accionable desde el primer día de producción de contenido.`;
+
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1000,
+        messages: [{ role: "user", content: prompt }]
+      })
+    });
+    const data = await res.json();
+    const text = (data.content || []).filter(b => b.type === "text").map(b => b.text).join("\n");
+    fullResult = text;
+    renderResult(text);
+  } catch(e) {
+    fullResult = "Error al generar el documento. Por favor recarga la página e intenta de nuevo.";
+    renderResult(fullResult, true);
+  }
+}
+
+function renderResult(text) {
+  // Add answers summary at top of fullResult for WhatsApp copy
+  const summaryLines = QS.map(q => `• ${q.q}\n  → ${ans[q.k] || "(sin respuesta)"}`).join("\n\n");
+  const fullDoc = `==== RESPUESTAS DEL ONBOARDING ====\n\n${summaryLines}\n\n==== DOCUMENTO DE MARCA PERSONAL ====\n\n${text}`;
+  fullResult = fullDoc;
+
+  const parts = text.split(/\n###\s+/).filter(Boolean);
+  let html = "";
+  parts.forEach(p => {
+    const lines = p.trim().split("\n");
+    const title = lines[0].replace(/^#+\s*/,"").trim();
+    const body = lines.slice(1).join("\n").trim();
+    html += `<div class="result-card"><div class="rc-label">${title}</div><div class="rc-body">${body}</div></div>`;
+  });
+  if (!html) html = `<div class="result-card"><div class="rc-body">${text}</div></div>`;
+
+  document.getElementById("result-cards").innerHTML = html;
+  show("screen-result");
+  document.getElementById("prog-fill").style.width = "100%";
+  document.getElementById("prog-pct").textContent = "100%";
+  window.scrollTo(0,0);
+}
+
+function copyAll() {
+  const btn = document.getElementById("copy-btn");
+  navigator.clipboard.writeText(fullResult).then(() => {
+    btn.textContent = "✓ ¡Copiado!";
+    setTimeout(() => { btn.innerHTML = "📋 Copiar todo el documento"; }, 2500);
+  }).catch(() => {
+    const ta = document.createElement("textarea");
+    ta.value = fullResult;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    btn.textContent = "✓ ¡Copiado!";
+    setTimeout(() => { btn.innerHTML = "📋 Copiar todo el documento"; }, 2500);
+  });
+}
+
+function restartAll() {
+  if (!confirm("¿Seguro que quieres borrar todo y empezar de nuevo?")) return;
+  cur = 0; ans = {}; sel = {}; fullResult = "";
+  document.getElementById("prog-fill").style.width = "0%";
+  document.getElementById("prog-pct").textContent = "0%";
+  show("screen-intro");
+}
+
+show("screen-intro");
+</script>
+</body>
+</html>
